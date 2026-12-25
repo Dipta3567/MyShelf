@@ -1,0 +1,7 @@
+{
+  "build": { "beforeBuildCommand": "" },
+  "bundle": {
+    "resources": [],
+    "windows": { "wix": { "template": "wix/main.wxs" } }
+  }
+}

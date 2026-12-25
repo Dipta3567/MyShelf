@@ -1,0 +1,82 @@
+[package]
+name = "myshelf-core"
+version = "0.1.0"
+description = "MyShelf's library engine: scans folders, reads book details, groups and compares copies"
+edition = "2021"
+license = "AGPL-3.0"
+publish = false
+
+# Its own workspace, so that it can be built and tested without the app.
+[workspace]
+
+[lib]
+name = "myshelf_core"
+
+[[bin]]
+name = "myshelf-tool"
+path = "src/bin/tool.rs"
+
+[dependencies]
+rusqlite = { version = "=0.44.0", features = ["bundled", "backup", "collation", "functions"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+unicode-normalization = "0.1"
+sha2 = "0.10"
+base64 = "0.22"
+md-5 = "0.10"
+quick-xml = "0.41"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+imagesize = { version = "0.14", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+percent-encoding = "2"
+# A copy with limits for unpacking (crates/pdf/README.md)
+pdf = { path = "../pdf", default-features = false }
+memmap2 = "0.9"
+walkdir = "2"
+flate2 = "1"
+# Wi-Fi sync: encryption (both are already used by the app)
+aes-gcm = "0.10"
+hkdf = "0.12"
+if-addrs = "0.15"
+libchm = "0.3"
+rars = { version = "0.13.6", default-features = false, features = ["cjk-names", "encryption"] }
+cfb = "0.14"
+encoding_rs = "0.8.44"
+djvu-rs = { version = "=1.0.0-rc.3", default-features = false, features = ["std", "pdf"] }
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+chardetng = "1.0.0"
+
+# Tells us at once when a file appears or disappears in a chosen folder.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+notify = { version = "8", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-core = "0.61"
+windows = { version = "0.61", features = [
+  "Win32_System_Com",
+  "Data_Pdf",
+  "Foundation_Collections",
+  "Media_Core",
+  "Media_SpeechSynthesis",
+  "Storage",
+  "Storage_Streams",
+  "Foundation",
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_IO",
+  "Win32_System_Ioctl",
+  "Win32_System_JobObjects",
+  "Win32_System_SystemInformation",
+  "Win32_Security",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+] }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+
+[dev-dependencies]
+rars = { version = "0.13.6", features = ["write"] }
