@@ -14,20 +14,24 @@ MyShelf scans the folders you choose, lists every file, groups copies of the sam
 
 Readest is already a great reader. I adapted it to fit a local-first library workflow.
 
-## Development notes
+## Screenshots
 
-MyShelf is built and maintained by Dipta Dhor ([@Dipta3567](https://github.com/Dipta3567)) on top of the [Readest](https://github.com/readest/readest) codebase.
+*Shown on Windows. The Android APK includes the same screens and features, adapted for mobile screens.*
 
-My primary background is in Python and C/C++, so the TypeScript, React, and Rust implementation—along with test suites and documentation—was built using an AI-assisted workflow with [Claude Code](https://claude.com/claude-code) under my system design, specifications, and verification.
+| Library view | Initial screen |
+|---|---|
+| ![MyShelf library grid view showing books, file sizes, format tabs, copy counts, and match badges](docs/screenshots/library-grid.png) | ![MyShelf initial screen prompting to choose a local book folder](docs/screenshots/initial-screen.png) |
 
-Anthropic is not affiliated with and does not endorse MyShelf.
+| Grouped by page count, then folder | Grouped by chapter count, then folder |
+|---|---|
+| ![MyShelf library grouped by number of pages and folder](docs/screenshots/group-by-pages.png) | ![MyShelf library grouped by number of chapters and folder](docs/screenshots/group-by-chapters.png) |
 
 ## What MyShelf adds to Readest
 
 - **A new library view:** Every file is shown. Copies of the same book are grouped together while each file keeps its own row. Exact duplicates are marked **Identical**.
 - **Side-by-side copy comparison:** Compare chapters, missing chapters, page counts, images, and file sizes across copies.
 - **Chapter-level tracking:** Track which chapters you have finished, not just your last reading position.
-- **Flexible grouping:** Group books by author, series, format, file size, chapter count, folder, and more.
+- **Multi-level grouping:** Group books by author, series, format, file size, page count, chapter count, folder, and more—with secondary sub-grouping.
 - **Live folder monitoring:** Detects new, moved, modified, and deleted files. Disconnected drives are clearly marked without removing their books from your library.
 - **Built for large libraries:** Tested with 10,000 generated books on Windows and on an Android emulator.
 - **Additional formats:** Opens DOCX, ODT, RTF, DOC, CHM, DjVu, and CBR as read-only copies—your original files are never modified.
@@ -70,7 +74,7 @@ Installers are available on the [releases page](https://github.com/Dipta3567/MyS
 | Windows 10 and 11 (64-bit) | `MyShelf-setup.exe` | Per-user installer; does not require administrator rights |
 | Android 8+ (64-bit ARM) | `MyShelf-arm64.apk` | Experimental (emulator-tested only). Requires enabling app installs from your browser or file manager |
 
-- **Version numbers:** The release is tagged `1.0.0`. Inside the app, the version reads `0.12.26` (the base Readest version).
+- **Version numbers:** The release is `1.0.0`. Inside the app, the version reads `0.12.26` (the base Readest version).
 - **Windows SmartScreen warning:** The installers are unsigned because code-signing certificates are expensive. Windows may warn about an unknown publisher. **Do not disable your antivirus for MyShelf.** If you are unsure, do not install the prebuilt binary—build it from source instead.
 - **File associations:** Installing MyShelf does not override your default reader for any file type; it simply appears under **Open with**.
 - **Uninstalling on Windows:** Never touches the books in your own folders. Leave **Delete the application data** unchecked if you want to keep your library database, notes, and any books copied into the app.
@@ -108,7 +112,7 @@ MyShelf does not request access to your camera, location, contacts, or microphon
 - **First-time scan pauses:** Scanning thousands of books for the first time may briefly freeze the window for a few seconds on a busy PC.
 - **Edge-case files:** Corrupted or unusually large books and dictionaries can make the window slow or blank.
 - **MOBI / AZW3 metadata:** MOBI and AZW3 files currently show no chapter lists or covers in the library view.
-- **Duplicate matching:** Grouping relies on titles, authors, chapters, and covers, so it can occasionally guess wrong. Uncertain matches are labeled **Maybe the same book** so you can decide.
+- **Duplicate matching:** Grouping relies on titles, authors, chapters, and covers, so it can occasionally guess wrong. Uncertain matches are flagged (such as **Possible match**) so you can decide.
 
 ## Build from source
 
@@ -131,6 +135,12 @@ This is an independent open-source project maintained in my free time, so respon
 | [docs/myshelf/library-design.md](docs/myshelf/library-design.md) | Internal architecture of the library system |
 | [DEPENDENCIES.md](DEPENDENCIES.md) | Third-party tools and packages |
 | [docs/README-readest.md](docs/README-readest.md) | Original Readest README |
+
+## Development notes
+
+MyShelf is maintained by Dipta Dhor ([@Dipta3567](https://github.com/Dipta3567)) on top of the [Readest](https://github.com/readest/readest) codebase. My primary background is in Python and C/C++, so the TypeScript, React, and Rust implementation—along with test suites and documentation—was built using an AI-assisted workflow with [Claude Code](https://claude.com/claude-code) under my system design, specifications, and verification.
+
+Anthropic is not affiliated with and does not endorse MyShelf.
 
 ## License
 
