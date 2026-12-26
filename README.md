@@ -20,7 +20,7 @@ Readest is already a great reader. I adapted it to fit a local-first library wor
 
 | Library view | Initial screen |
 |---|---|
-| ![MyShelf library grid view showing books, file sizes, format tabs, copy counts, and match badges](docs/screenshots/library-grid.png) | ![MyShelf initial screen prompting to choose a local book folder](docs/screenshots/initial-screen.png) |
+| ![MyShelf library grid view showing books, file sizes, format tabs, copy counts, and match badges](docs/screenshots/library-grid.png) | ![MyShelf initial screen prompting to choose a local book folder](docs/screenshots/Initial%20screen.png) |
 
 | Grouped by page count, then folder | Grouped by chapter count, then folder |
 |---|---|
