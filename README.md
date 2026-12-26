@@ -12,19 +12,15 @@ I wanted one tidy place for my ebooks that works completely offline and never to
 
 MyShelf scans the folders you choose, lists every file, groups copies of the same book together, and shows which copy is more complete. Nothing is hidden or merged automatically—you decide what stays.
 
-Readest is already a great reader. I simply adapted it to fit my own workflow and preferences.
+Readest is already a great reader. I adapted it to fit a local-first library workflow.
 
-## How this was made
+## Development notes
 
-| Part | Who |
-|---|---|
-| The original app and entire reading engine | The [Readest](https://github.com/readest/readest) developers and contributors |
-| The concept, requirements, and design decisions | Me, Dipta Dhor ([@Dipta3567](https://github.com/Dipta3567)) |
-| The code changes, tests, documentation, and this page | [Claude Code](https://claude.com/claude-code) by Anthropic, following my instructions |
+MyShelf is built and maintained by Dipta Dhor ([@Dipta3567](https://github.com/Dipta3567)) on top of the [Readest](https://github.com/readest/readest) codebase.
 
-To be completely transparent: **I did not write this code by hand, and I could not have built it alone.** I know Python, C, and C++, but not TypeScript, React, or Rust. I am using this project to learn how a large desktop and mobile application fits together.
+My primary background is in Python and C/C++, so the TypeScript, React, and Rust implementation—along with test suites and documentation—was built using an AI-assisted workflow with [Claude Code](https://claude.com/claude-code) under my system design, specifications, and verification.
 
-Anthropic did not create or endorse MyShelf.
+Anthropic is not affiliated with and does not endorse MyShelf.
 
 ## What MyShelf adds to Readest
 
@@ -106,7 +102,7 @@ MyShelf does not request access to your camera, location, contacts, or microphon
 ## Known limitations
 
 - **No warranty:** Always keep independent backups of books and notes that matter to you.
-- **No professional security audit:** Changes were reviewed with AI tools, not by a security specialist. Unknown bugs or vulnerabilities are possible.
+- **No formal security audit:** This is an independent project and has not undergone a third-party security audit. Unknown bugs or vulnerabilities are possible.
 - **Limited test hardware:** Tested with generated books on a single Windows 11 PC and an Android emulator.
 - **Not yet tested on:** A physical Android phone (including read-aloud and Wi-Fi sync on real devices), a real external/portable drive, older or 32-bit PCs, or a real ReadEra backup file.
 - **First-time scan pauses:** Scanning thousands of books for the first time may briefly freeze the window for a few seconds on a busy PC.
@@ -124,7 +120,7 @@ See [docs/BUILD.md](docs/BUILD.md) for complete build instructions. Git submodul
 - **Security vulnerabilities:** Do not report them publicly—follow the instructions in [SECURITY.md](SECURITY.md).
 - **Upstream boundary:** Please **do not report MyShelf issues to the Readest team**. They do not maintain this fork.
 
-This is a personal hobby project, so responses may take time.
+This is an independent open-source project maintained in my free time, so responses may take a bit.
 
 ## Documentation
 
